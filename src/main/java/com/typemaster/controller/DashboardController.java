@@ -43,6 +43,7 @@ public class DashboardController {
 
     @FXML private Label totalTestsLabel;
     @FXML private Label avgWpmLabel;
+    @FXML private Label avgTrendHintLabel;
     @FXML private Label bestWpmLabel;
     @FXML private Label avgAccuracyLabel;
     @FXML private Label totalTimeLabel;
@@ -64,7 +65,8 @@ public class DashboardController {
     private record DashboardPayload(
             TypingStatistics stats,
             List<TypingTest> recentTests,
-            List<Recommendation> recommendations) {
+            List<Recommendation> recommendations,
+            double trendDelta) {
     }
 
     public DashboardController(NavigationManager navigation, AppContext context) {
@@ -119,7 +121,7 @@ public class DashboardController {
                 List<TypingTest> recent = context.getStatisticsService().getRecentTestsForUser(user.getId(), 12);
                 double trend = context.getStatisticsService().calculateRecentWpmTrend(recent);
                 List<Recommendation> recs = context.getRecommendationService().generateForProfile(stats, recent, trend);
-                return new DashboardPayload(stats, recent, recs);
+                return new DashboardPayload(stats, recent, recs, trend);
             }
         };
 
@@ -141,6 +143,12 @@ public class DashboardController {
         TypingStatistics stats = payload.stats();
         totalTestsLabel.setText(String.valueOf(stats.getTotalTests()));
         avgWpmLabel.setText(String.format("%.1f WPM", stats.getAverageWpm()));
+        if (Math.abs(payload.trendDelta()) >= 0.5) {
+            String sign = payload.trendDelta() > 0 ? "+" : "";
+            avgTrendHintLabel.setText(String.format("%s%.1f WPM vs prior runs", sign, payload.trendDelta()));
+        } else {
+            avgTrendHintLabel.setText("Across all timed tests");
+        }
         bestWpmLabel.setText(String.format("%.1f WPM", stats.getBestWpm()));
         avgAccuracyLabel.setText(String.format("%.1f%%", stats.getAverageAccuracy()));
         totalTimeLabel.setText(AppConfig.formatPracticeTime(stats.getTotalPracticeSeconds()));
@@ -251,6 +259,16 @@ public class DashboardController {
     @FXML
     private void handleQuickStartTest() {
         navigation.navigateToTypingTest(false, null, null);
+    }
+
+    @FXML
+    private void handleQuickShortSprint() {
+        navigation.navigateToTypingTest(false, "Beginner", null, 30, "Short");
+    }
+
+    @FXML
+    private void handleQuickProgramming() {
+        navigation.navigateToTypingTest(false, "Programming", null);
     }
 
     @FXML

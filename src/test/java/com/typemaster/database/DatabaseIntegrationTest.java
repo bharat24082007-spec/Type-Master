@@ -57,7 +57,17 @@ class DatabaseIntegrationTest {
         for (String category : AppConfig.PASSAGE_CATEGORIES) {
             List<Passage> byCat = passageRepository.findByCategory(category);
             assertFalse(byCat.isEmpty(), "Expected seeded passages for category " + category);
+            assertFalse(passageRepository.findByCategoryAndLength(category, "Short").isEmpty(),
+                    "Expected Short passages for category " + category);
+            assertFalse(passageRepository.findByCategoryAndLength(category, "Medium").isEmpty(),
+                    "Expected Medium passages for category " + category);
+            assertFalse(passageRepository.findByCategoryAndLength(category, "Long").isEmpty(),
+                    "Expected Long passages for category " + category);
         }
+        // Re-running initialize should remain idempotent
+        int beforeCount = passageRepository.findAll().size();
+        DatabaseInitializer.initialize();
+        assertEquals(beforeCount, passageRepository.findAll().size());
 
         User registered = authService.register("bharat_dev", "Bharat", "Pass1234", "Pass1234");
         assertTrue(registered.getId() > 0);

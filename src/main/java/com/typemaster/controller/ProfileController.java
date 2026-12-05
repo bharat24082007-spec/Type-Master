@@ -49,9 +49,15 @@ public class ProfileController {
     @FXML private Button savePrefsButton;
 
     @FXML private PasswordField currentPasswordField;
+    @FXML private TextField visibleCurrentPasswordField;
     @FXML private PasswordField newPasswordField;
+    @FXML private TextField visibleNewPasswordField;
     @FXML private PasswordField confirmNewPasswordField;
+    @FXML private TextField visibleConfirmPasswordField;
+    @FXML private Button togglePasswordButton;
     @FXML private Button changePasswordButton;
+
+    private boolean passwordsVisible = false;
 
     public ProfileController(NavigationManager navigation, AppContext context) {
         this.navigation = navigation;
@@ -60,9 +66,28 @@ public class ProfileController {
 
     @FXML
     public void initialize() {
+        visibleCurrentPasswordField.textProperty().bindBidirectional(currentPasswordField.textProperty());
+        visibleNewPasswordField.textProperty().bindBidirectional(newPasswordField.textProperty());
+        visibleConfirmPasswordField.textProperty().bindBidirectional(confirmNewPasswordField.textProperty());
         populateUserHeader();
         setupPreferenceControls();
         loadStats();
+    }
+
+    @FXML
+    private void handleTogglePasswords() {
+        passwordsVisible = !passwordsVisible;
+        toggleFieldPair(currentPasswordField, visibleCurrentPasswordField, passwordsVisible);
+        toggleFieldPair(newPasswordField, visibleNewPasswordField, passwordsVisible);
+        toggleFieldPair(confirmNewPasswordField, visibleConfirmPasswordField, passwordsVisible);
+        togglePasswordButton.setText(passwordsVisible ? "Hide Passwords" : "Show Passwords");
+    }
+
+    private void toggleFieldPair(PasswordField hidden, TextField visible, boolean show) {
+        visible.setVisible(show);
+        visible.setManaged(show);
+        hidden.setVisible(!show);
+        hidden.setManaged(!show);
     }
 
     private void populateUserHeader() {

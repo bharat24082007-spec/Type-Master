@@ -93,22 +93,35 @@
 
             <!-- Security / Password Change -->
             <VBox HBox.hgrow="ALWAYS" prefWidth="460" spacing="12" styleClass="card">
-                <Label text="Change Password" styleClass="section-title"/>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Change Password" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="togglePasswordButton" text="Show Passwords" onAction="#handleTogglePasswords" styleClass="btn-ghost"/>
+                </HBox>
                 <Label text="Passwords are validated and stored using salted PBKDF2-HMAC-SHA256." wrapText="true" styleClass="muted-label"/>
 
                 <VBox spacing="5">
                     <Label text="Current Password" styleClass="field-label"/>
-                    <PasswordField fx:id="currentPasswordField" promptText="Enter current password"/>
+                    <StackPane>
+                        <PasswordField fx:id="currentPasswordField" promptText="Enter current password"/>
+                        <TextField fx:id="visibleCurrentPasswordField" promptText="Enter current password" managed="false" visible="false"/>
+                    </StackPane>
                 </VBox>
 
                 <VBox spacing="5">
                     <Label text="New Password" styleClass="field-label"/>
-                    <PasswordField fx:id="newPasswordField" promptText="At least 6 chars with letters and numbers"/>
+                    <StackPane>
+                        <PasswordField fx:id="newPasswordField" promptText="At least 6 chars with letters and numbers"/>
+                        <TextField fx:id="visibleNewPasswordField" promptText="At least 6 chars with letters and numbers" managed="false" visible="false"/>
+                    </StackPane>
                 </VBox>
 
                 <VBox spacing="5">
                     <Label text="Confirm New Password" styleClass="field-label"/>
-                    <PasswordField fx:id="confirmNewPasswordField" promptText="Re-enter new password"/>
+                    <StackPane>
+                        <PasswordField fx:id="confirmNewPasswordField" promptText="Re-enter new password"/>
+                        <TextField fx:id="visibleConfirmPasswordField" promptText="Re-enter new password" managed="false" visible="false"/>
+                    </StackPane>
                 </VBox>
 
                 <Region VBox.vgrow="ALWAYS"/>

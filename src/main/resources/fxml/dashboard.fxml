@@ -18,46 +18,55 @@
             fitToWidth="true" styleClass="content-scroll">
     <VBox styleClass="page-container">
         <!-- Hero Welcome Card -->
-        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="hero-banner">
-            <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <Label fx:id="welcomeLabel" text="Welcome back!" styleClass="page-title"/>
-                <Label fx:id="summarySubtitleLabel" text="Loading your performance metrics..." styleClass="page-subtitle"/>
-            </VBox>
-            <HBox spacing="12" alignment="CENTER_RIGHT">
-                <Button text="Practice Mode" onAction="#handlePractice" styleClass="btn-secondary"/>
-                <Button text="Quick Start Test" onAction="#handleQuickStartTest" styleClass="btn-primary"/>
+        <VBox spacing="14" styleClass="hero-banner">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label fx:id="welcomeLabel" text="Welcome back!" styleClass="page-title"/>
+                    <Label fx:id="summarySubtitleLabel" text="Loading your performance metrics..." styleClass="page-subtitle"/>
+                </VBox>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Practice Mode" onAction="#handlePractice" styleClass="btn-secondary"/>
+                    <Button text="Quick Start Test" onAction="#handleQuickStartTest" styleClass="btn-primary"/>
+                </HBox>
             </HBox>
-        </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Quick Launch:" styleClass="muted-label"/>
+                <Button text="30s Short Warmup" onAction="#handleQuickShortSprint" styleClass="btn-secondary"/>
+                <Button text="60s Standard Test" onAction="#handleQuickStartTest" styleClass="btn-secondary"/>
+                <Button text="Programming Syntax" onAction="#handleQuickProgramming" styleClass="btn-secondary"/>
+            </HBox>
+        </VBox>
 
         <Label fx:id="errorBanner" managed="false" visible="false" wrapText="true" styleClass="error-banner"/>
 
         <!-- 5 KPI Stat Cards -->
         <HBox spacing="14">
-            <VBox HBox.hgrow="ALWAYS" prefWidth="180" styleClass="stat-card">
+            <VBox HBox.hgrow="ALWAYS" prefWidth="175" styleClass="stat-card">
                 <Label text="Total Tests Completed" styleClass="stat-label"/>
                 <Label fx:id="totalTestsLabel" text="0" styleClass="stat-value"/>
                 <Label text="Completed timed evaluations" styleClass="stat-hint"/>
             </VBox>
 
-            <VBox HBox.hgrow="ALWAYS" prefWidth="180" styleClass="stat-card">
+            <VBox HBox.hgrow="ALWAYS" prefWidth="175" styleClass="stat-card">
                 <Label text="Average Typing Speed" styleClass="stat-label"/>
                 <Label fx:id="avgWpmLabel" text="0.0 WPM" styleClass="stat-value-accent"/>
-                <Label text="Across all timed tests" styleClass="stat-hint"/>
+                <Label fx:id="avgTrendHintLabel" text="Across all timed tests" styleClass="stat-hint"/>
             </VBox>
 
-            <VBox HBox.hgrow="ALWAYS" prefWidth="180" styleClass="stat-card">
+            <VBox HBox.hgrow="ALWAYS" prefWidth="175" styleClass="stat-card, stat-card-featured">
                 <Label text="Best WPM" styleClass="stat-label"/>
                 <Label fx:id="bestWpmLabel" text="0.0 WPM" styleClass="stat-value-success"/>
                 <Label text="Personal record speed" styleClass="stat-hint"/>
             </VBox>
 
-            <VBox HBox.hgrow="ALWAYS" prefWidth="180" styleClass="stat-card">
+            <VBox HBox.hgrow="ALWAYS" prefWidth="175" styleClass="stat-card">
                 <Label text="Average Accuracy" styleClass="stat-label"/>
                 <Label fx:id="avgAccuracyLabel" text="0.0%" styleClass="stat-value"/>
                 <Label text="Correct keystroke precision" styleClass="stat-hint"/>
             </VBox>
 
-            <VBox HBox.hgrow="ALWAYS" prefWidth="180" styleClass="stat-card">
+            <VBox HBox.hgrow="ALWAYS" prefWidth="175" styleClass="stat-card">
                 <Label text="Total Practice Time" styleClass="stat-label"/>
                 <Label fx:id="totalTimeLabel" text="0s" styleClass="stat-value"/>
                 <Label text="Tests &amp; practice combined" styleClass="stat-hint"/>
@@ -66,7 +75,7 @@
 
         <!-- Progress Chart & Recommendations Row -->
         <HBox spacing="18">
-            <VBox HBox.hgrow="ALWAYS" prefWidth="600" spacing="12" styleClass="card">
+            <VBox HBox.hgrow="ALWAYS" prefWidth="580" spacing="12" styleClass="card">
                 <HBox alignment="CENTER_LEFT">
                     <VBox spacing="2">
                         <Label text="Typing Progress Over Time" styleClass="section-title"/>
@@ -76,7 +85,7 @@
                     <Button text="Full Analytics" onAction="#handleViewHistory" styleClass="btn-ghost"/>
                 </HBox>
 
-                <StackPane minHeight="260" prefHeight="270">
+                <StackPane minHeight="255" prefHeight="265">
                     <LineChart fx:id="progressChart" animated="false" createSymbols="true">
                         <xAxis>
                             <CategoryAxis label="Test Session"/>
@@ -111,14 +120,14 @@
                 <Button text="View All History" onAction="#handleViewHistory" styleClass="btn-secondary"/>
             </HBox>
 
-            <TableView fx:id="recentTestsTable" prefHeight="250">
+            <TableView fx:id="recentTestsTable" prefHeight="240">
                 <columns>
-                    <TableColumn fx:id="colDate" text="Date &amp; Time" prefWidth="155"/>
+                    <TableColumn fx:id="colDate" text="Date &amp; Time" prefWidth="150"/>
                     <TableColumn fx:id="colPassage" text="Passage" prefWidth="210"/>
                     <TableColumn fx:id="colCategory" text="Category" prefWidth="140"/>
-                    <TableColumn fx:id="colMode" text="Mode" prefWidth="95"/>
-                    <TableColumn fx:id="colWpm" text="WPM" prefWidth="90"/>
-                    <TableColumn fx:id="colAccuracy" text="Accuracy" prefWidth="95"/>
+                    <TableColumn fx:id="colMode" text="Mode" prefWidth="90"/>
+                    <TableColumn fx:id="colWpm" text="WPM" prefWidth="85"/>
+                    <TableColumn fx:id="colAccuracy" text="Accuracy" prefWidth="90"/>
                     <TableColumn fx:id="colDuration" text="Duration" prefWidth="95"/>
                     <TableColumn fx:id="colRating" text="Rating" prefWidth="110"/>
                 </columns>

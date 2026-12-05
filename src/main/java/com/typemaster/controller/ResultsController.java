@@ -173,16 +173,30 @@ public class ResultsController {
                     test.getOriginalText(), test.getTypedText(), test.getElapsedSeconds(), test.getDurationSeconds());
         }
 
-        if (effectiveResult != null && !effectiveResult.getMistypedCharCounts().isEmpty()) {
-            String topMisses = effectiveResult.getMistypedCharCounts().entrySet().stream()
-                    .sorted(Map.Entry.<Character, Integer>comparingByValue(Comparator.reverseOrder()))
+        String original = test.getOriginalText() != null ? test.getOriginalText()
+                : (passage != null ? passage.getContent() : "");
+        String typed = test.getTypedText() == null ? "" : test.getTypedText();
+        Map<String, Integer> pairCounts = new java.util.LinkedHashMap<>();
+        int len = Math.min(original.length(), typed.length());
+        for (int i = 0; i < len; i++) {
+            char exp = original.charAt(i);
+            char act = typed.charAt(i);
+            if (exp != act) {
+                String pair = formatChar(exp) + " -> " + formatChar(act);
+                pairCounts.merge(pair, 1, Integer::sum);
+            }
+        }
+
+        if (!pairCounts.isEmpty()) {
+            String topMisses = pairCounts.entrySet().stream()
+                    .sorted(Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder()))
                     .limit(5)
-                    .map(e -> (e.getKey() == ' ' ? "[Space]" : "'" + e.getKey() + "'") + " (" + e.getValue() + "x)")
-                    .reduce((a, b) -> a + ", " + b)
+                    .map(e -> e.getKey() + " (" + e.getValue() + "x)")
+                    .reduce((a, b) -> a + ",  " + b)
                     .orElse("None");
-            mistypedSummaryLabel.setText("Most Missed Target Characters: " + topMisses);
+            mistypedSummaryLabel.setText("Top Substitution Errors: " + topMisses);
         } else {
-            mistypedSummaryLabel.setText("Most Missed Target Characters: None — clean run!");
+            mistypedSummaryLabel.setText("Top Substitution Errors: None — 100% accurate match!");
         }
 
         List<Recommendation> recs = context.getRecommendationService().generateForTest(test, effectiveResult);
@@ -213,6 +227,13 @@ public class ResultsController {
             box.getChildren().addAll(row, desc);
             recommendationsContainer.getChildren().add(box);
         }
+    }
+
+    private String formatChar(char c) {
+        if (c == ' ') {
+            return "[Space]";
+        }
+        return "'" + c + "'";
     }
 
     @FXML

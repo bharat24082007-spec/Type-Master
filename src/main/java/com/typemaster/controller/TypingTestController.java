@@ -29,11 +29,12 @@ import javafx.util.StringConverter;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Controller for the interactive Typing Test & Practice Mode arena.
- * Provides real-time character evaluation, monotonic timing, pause locking, and DB persistence.
+ * Provides real-time character evaluation, monotonic timing, pause locking,
+ * passage length filtering (Short/Medium/Long), keyboard shortcuts, and DB persistence.
  */
 public class TypingTestController {
 
@@ -44,15 +45,23 @@ public class TypingTestController {
         FINISHED
     }
 
+    private static final String LENGTH_ALL = "All";
+    private static final String LENGTH_SHORT = "Short";
+    private static final String LENGTH_MEDIUM = "Medium";
+    private static final String LENGTH_LONG = "Long";
+
     private final NavigationManager navigation;
     private final AppContext context;
     private boolean practiceMode;
-    private String preferredCategory;
-    private Passage preferredPassage;
+    private final String preferredCategory;
+    private final Passage preferredPassage;
+    private final Integer preferredDuration;
+    private final String preferredLength;
 
     @FXML private Button timedModeBtn;
     @FXML private Button practiceModeBtn;
     @FXML private ComboBox<String> categoryCombo;
+    @FXML private ComboBox<String> lengthCombo;
     @FXML private ComboBox<Passage> passageCombo;
     @FXML private ComboBox<Integer> durationCombo;
     @FXML private VBox durationBox;
@@ -95,6 +104,7 @@ public class TypingTestController {
     private long accumulatedActiveNanos = 0L;
     private int pauseCount = 0;
     private boolean suppressingInputListener = false;
+    private boolean suppressingFilterListeners = false;
     private int lastStyledLength = 0;
     private AnimationTimer timerLoop;
 
@@ -103,12 +113,16 @@ public class TypingTestController {
             AppContext context,
             boolean practiceMode,
             String preferredCategory,
-            Passage preferredPassage) {
+            Passage preferredPassage,
+            Integer preferredDuration,
+            String preferredLength) {
         this.navigation = navigation;
         this.context = context;
         this.practiceMode = practiceMode;
         this.preferredCategory = preferredCategory;
         this.preferredPassage = preferredPassage;
+        this.preferredDuration = preferredDuration;
+        this.preferredLength = preferredLength;
     }
 
     @FXML
@@ -125,6 +139,7 @@ public class TypingTestController {
 
     private void setupControls() {
         categoryCombo.getItems().setAll(AppConfig.PASSAGE_CATEGORIES);
+        lengthCombo.getItems().setAll(LENGTH_ALL, LENGTH_SHORT, LENGTH_MEDIUM, LENGTH_LONG);
 
         durationCombo.getItems().setAll(AppConfig.TEST_DURATIONS_SECONDS);
         durationCombo.setConverter(new StringConverter<>() {
@@ -140,8 +155,14 @@ public class TypingTestController {
         });
 
         categoryCombo.valueProperty().addListener((obs, oldCat, newCat) -> {
-            if (newCat != null && !newCat.equals(oldCat)) {
-                loadPassagesForCategory(newCat, null);
+            if (!suppressingFilterListeners && newCat != null && !newCat.equals(oldCat)) {
+                loadPassagesForCategoryAndLength(newCat, lengthCombo.getValue(), null);
+            }
+        });
+
+        lengthCombo.valueProperty().addListener((obs, oldLen, newLen) -> {
+            if (!suppressingFilterListeners && newLen != null && !newLen.equals(oldLen)) {
+                loadPassagesForCategoryAndLength(categoryCombo.getValue(), newLen, null);
             }
         });
 
@@ -160,7 +181,6 @@ public class TypingTestController {
             }
         });
 
-        // Clicking passage card focuses the typing input area seamlessly
         passageCard.setOnMouseClicked(e -> {
             if (state != TestState.PAUSED && state != TestState.FINISHED) {
                 typingInputArea.requestFocus();
@@ -169,8 +189,6 @@ public class TypingTestController {
     }
 
     private void setupInputProtection() {
-        // Prevent exceeding passage length, disallow Enter newlines unless passage contains them,
-        // and block paste in Timed Test mode to prevent cheating.
         typingInputArea.setTextFormatter(new TextFormatter<>(change -> {
             if (suppressingInputListener) {
                 return change;
@@ -180,7 +198,6 @@ public class TypingTestController {
             }
             String newText = change.getControlNewText();
             if (!practiceMode && change.isContentChange() && change.getText().length() > 1) {
-                // Disallow multi-character paste in Timed Test mode
                 return null;
             }
             if (newText.contains("\n") || newText.contains("\r")) {
@@ -188,20 +205,28 @@ public class TypingTestController {
                 change.setText(cleaned);
                 newText = change.getControlNewText();
             }
-            if (targetText.isEmpty()) {
-                return null;
-            }
-            if (newText.length() > targetText.length()) {
+            if (targetText.isEmpty() || newText.length() > targetText.length()) {
                 return null;
             }
             return change;
         }));
 
-        // Block Ctrl+V explicitly in Timed Test mode with clear feedback
         typingInputArea.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             if (!practiceMode && event.isControlDown() && event.getCode() == KeyCode.V) {
                 event.consume();
                 showBanner("Paste is disabled during Timed Tests to keep results authentic.", true);
+                return;
+            }
+            if (event.isControlDown() && event.getCode() == KeyCode.P) {
+                event.consume();
+                if (state == TestState.RUNNING || state == TestState.PAUSED) {
+                    handlePauseResume();
+                }
+                return;
+            }
+            if (event.isControlDown() && event.getCode() == KeyCode.R) {
+                event.consume();
+                handleRestart();
             }
         });
 
@@ -231,13 +256,13 @@ public class TypingTestController {
                     double remaining = Math.max(0.0, selectedDurationSeconds - elapsedSeconds);
                     timerLabel.setText(AppConfig.formatClock(remaining));
                     updateTimerStyle(remaining);
-                    updateLiveMetrics(typingInputArea.getText(), elapsedSeconds);
+                    updateLiveMetrics(typingInputArea.getText(), Math.max(0.5, elapsedSeconds));
                     if (remaining <= 0.0) {
                         completeSession();
                     }
                 } else {
                     timerLabel.setText(AppConfig.formatClock(elapsedSeconds));
-                    updateLiveMetrics(typingInputArea.getText(), elapsedSeconds);
+                    updateLiveMetrics(typingInputArea.getText(), Math.max(0.5, elapsedSeconds));
                 }
             }
         };
@@ -245,7 +270,7 @@ public class TypingTestController {
 
     private void applyPreferencesDefaults() {
         UserPreferences prefs = context.getAuthenticationService().getCurrentPreferences();
-        int dur = prefs != null ? prefs.getDefaultDuration() : 60;
+        int dur = preferredDuration != null ? preferredDuration : (prefs != null ? prefs.getDefaultDuration() : 60);
         if (!AppConfig.TEST_DURATIONS_SECONDS.contains(dur)) {
             dur = 60;
         }
@@ -258,20 +283,29 @@ public class TypingTestController {
                     ? prefs.getDefaultCategory()
                     : "Intermediate";
         }
+        suppressingFilterListeners = true;
         categoryCombo.setValue(cat);
+        lengthCombo.setValue(preferredLength != null ? preferredLength : LENGTH_ALL);
+        suppressingFilterListeners = false;
     }
 
     private void loadCategoriesAndInitialPassages() {
         String initialCat = preferredPassage != null ? preferredPassage.getCategory() : categoryCombo.getValue();
+        suppressingFilterListeners = true;
         categoryCombo.setValue(initialCat);
-        loadPassagesForCategory(initialCat, preferredPassage);
+        suppressingFilterListeners = false;
+        loadPassagesForCategoryAndLength(initialCat, lengthCombo.getValue(), preferredPassage);
     }
 
-    private void loadPassagesForCategory(String category, Passage preferred) {
+    private void loadPassagesForCategoryAndLength(String category, String lengthFilter, Passage preferred) {
         Task<List<Passage>> task = new Task<>() {
             @Override
             protected List<Passage> call() throws Exception {
-                return context.getPassageRepository().findByCategory(category);
+                List<Passage> list = context.getPassageRepository().findByCategoryAndLength(category, lengthFilter);
+                if (list.isEmpty()) {
+                    list = context.getPassageRepository().findByCategory(category);
+                }
+                return list;
             }
         };
         task.setOnSucceeded(e -> {
@@ -300,8 +334,9 @@ public class TypingTestController {
         this.targetText = passage.getContent() == null ? "" : passage.getContent().trim();
         buildPassageCharNodes();
         resetTestState();
-        passageMetaLabel.setText(String.format("%s  •  %s  •  %d words (%d chars)",
-                passage.getTitle(), passage.getCategory(), passage.getWordCount(), targetText.length()));
+        passageMetaLabel.setText(String.format("%s  •  %s (%s)  •  %d words (%d chars)",
+                passage.getTitle(), passage.getCategory(), passage.getLengthLabel(),
+                passage.getWordCount(), targetText.length()));
     }
 
     private void buildPassageCharNodes() {
@@ -415,7 +450,7 @@ public class TypingTestController {
                     pauseCount, AppConfig.MAX_PAUSES_PER_TEST);
             pausedMessageLabel.setText(remainingPauses);
             pauseResumeButton.setText("Resume");
-            stateHintLabel.setText("Paused — click Resume to continue");
+            stateHintLabel.setText("Paused — click Resume or press Ctrl+P");
         } else if (state == TestState.PAUSED) {
             pausedBanner.setVisible(false);
             pausedBanner.setManaged(false);
@@ -431,7 +466,6 @@ public class TypingTestController {
 
     @FXML
     private void handleRestart() {
-        // Discards unfinished test completely so statistics cannot be gamed by restarting.
         resetTestState();
     }
 
@@ -446,6 +480,18 @@ public class TypingTestController {
     private void handleRandomPassage() {
         if (state == TestState.RUNNING || state == TestState.PAUSED) {
             return;
+        }
+        List<Passage> currentPool = new ArrayList<>(passageCombo.getItems());
+        if (currentPool.size() > 1 && activePassage != null) {
+            List<Passage> others = currentPool.stream()
+                    .filter(p -> p.getId() != activePassage.getId())
+                    .toList();
+            if (!others.isEmpty()) {
+                Passage picked = others.get(ThreadLocalRandom.current().nextInt(others.size()));
+                passageCombo.setValue(picked);
+                selectPassage(picked);
+                return;
+            }
         }
         String category = categoryCombo.getValue();
         Long excludeId = activePassage != null ? activePassage.getId() : null;
@@ -528,7 +574,7 @@ public class TypingTestController {
         double elapsed = state == TestState.RUNNING
                 ? getCurrentElapsedSeconds(System.nanoTime())
                 : accumulatedActiveNanos / 1_000_000_000.0;
-        updateLiveMetrics(typed, elapsed);
+        updateLiveMetrics(typed, elapsed > 0.0 ? Math.max(0.5, elapsed) : 0.0);
     }
 
     private void updateNodeStyle(int index, String stateClass) {
@@ -650,6 +696,7 @@ public class TypingTestController {
 
     private void setConfigLocked(boolean locked) {
         categoryCombo.setDisable(locked);
+        lengthCombo.setDisable(locked);
         passageCombo.setDisable(locked);
         durationCombo.setDisable(locked);
         shufflePassageBtn.setDisable(locked);

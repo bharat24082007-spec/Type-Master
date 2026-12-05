@@ -49,6 +49,16 @@ public class PassageRepository {
         return result;
     }
 
+    public List<Passage> findByCategoryAndLength(String category, String lengthFilter) throws SQLException {
+        List<Passage> byCat = findByCategory(category);
+        if (lengthFilter == null || "All".equalsIgnoreCase(lengthFilter)) {
+            return byCat;
+        }
+        return byCat.stream()
+                .filter(p -> lengthFilter.equalsIgnoreCase(p.getLengthLabel()))
+                .toList();
+    }
+
     public Optional<Passage> findById(long id) throws SQLException {
         String sql = """
                 SELECT id, title, category, content, word_count, difficulty_level

@@ -14,10 +14,10 @@
 <?import javafx.scene.text.TextFlow?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      spacing="16" styleClass="page-container" VBox.vgrow="ALWAYS">
+      spacing="15" styleClass="page-container" VBox.vgrow="ALWAYS">
 
     <!-- Top Configuration & Mode Bar -->
-    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card">
+    <HBox alignment="CENTER_LEFT" spacing="11" styleClass="card">
         <HBox spacing="6">
             <Button fx:id="timedModeBtn" text="Timed Test" onAction="#handleSelectTimedMode" styleClass="mode-pill"/>
             <Button fx:id="practiceModeBtn" text="Practice Mode" onAction="#handleSelectPracticeMode" styleClass="mode-pill"/>
@@ -27,7 +27,12 @@
 
         <VBox spacing="3">
             <Label text="Category" styleClass="muted-label"/>
-            <ComboBox fx:id="categoryCombo" prefWidth="170"/>
+            <ComboBox fx:id="categoryCombo" prefWidth="155"/>
+        </VBox>
+
+        <VBox spacing="3">
+            <Label text="Length" styleClass="muted-label"/>
+            <ComboBox fx:id="lengthCombo" prefWidth="105"/>
         </VBox>
 
         <VBox spacing="3">
@@ -37,7 +42,7 @@
 
         <VBox fx:id="durationBox" spacing="3">
             <Label text="Duration" styleClass="muted-label"/>
-            <ComboBox fx:id="durationCombo" prefWidth="120"/>
+            <ComboBox fx:id="durationCombo" prefWidth="110"/>
         </VBox>
 
         <Button fx:id="shufflePassageBtn" text="Randomize" onAction="#handleRandomPassage" styleClass="btn-secondary"/>
@@ -54,7 +59,7 @@
 
         <VBox HBox.hgrow="ALWAYS" prefWidth="125" styleClass="metric-chip">
             <Label text="LIVE WPM" styleClass="metric-chip-label"/>
-            <Label fx:id="liveWpmLabel" text="0.0" styleClass="metric-chip-value" style="-fx-text-fill: -tm-accent-hover;"/>
+            <Label fx:id="liveWpmLabel" text="0.0" styleClass="metric-chip-value" style="-fx-text-fill: -tm-accent-fg;"/>
         </VBox>
 
         <VBox HBox.hgrow="ALWAYS" prefWidth="125" styleClass="metric-chip">
@@ -123,11 +128,17 @@
     </VBox>
 
     <!-- Controls Bar -->
-    <HBox alignment="CENTER_LEFT" spacing="12">
+    <HBox alignment="CENTER_LEFT" spacing="10">
         <Button fx:id="startButton" text="Start Test" onAction="#handleStart" styleClass="btn-primary"/>
         <Button fx:id="pauseResumeButton" text="Pause" onAction="#handlePauseResume" disable="true" styleClass="btn-secondary"/>
         <Button fx:id="restartButton" text="Restart" onAction="#handleRestart" styleClass="btn-secondary"/>
         <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="6" alignment="CENTER_RIGHT">
+            <Label text="Ctrl+P" styleClass="kbd-hint"/>
+            <Label text="Pause/Resume" styleClass="muted-label"/>
+            <Label text="Ctrl+R" styleClass="kbd-hint"/>
+            <Label text="Restart" styleClass="muted-label"/>
+        </HBox>
         <Button fx:id="finishEarlyButton" text="Finish Session" onAction="#handleFinishPractice"
                 visible="false" managed="false" styleClass="btn-primary"/>
     </HBox>

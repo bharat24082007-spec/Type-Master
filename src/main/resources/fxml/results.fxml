@@ -62,7 +62,9 @@
             <VBox HBox.hgrow="ALWAYS" prefWidth="480" spacing="10" styleClass="card">
                 <Label text="Original Passage" styleClass="section-title"/>
                 <Label text="Reference text used for evaluation" styleClass="muted-label"/>
-                <TextFlow fx:id="originalTextFlow" styleClass="passage-text-flow"/>
+                <ScrollPane fitToWidth="true" prefHeight="170" maxHeight="220" styleClass="passage-scroll, card-elevated">
+                    <TextFlow fx:id="originalTextFlow" styleClass="passage-text-flow"/>
+                </ScrollPane>
             </VBox>
 
             <VBox HBox.hgrow="ALWAYS" prefWidth="480" spacing="10" styleClass="card">
@@ -73,7 +75,9 @@
                     <Label text="Red = Error" style="-fx-text-fill: -tm-danger; -fx-font-size: 11.5px; -fx-font-weight: bold;"/>
                 </HBox>
                 <Label text="Errors are highlighted inline against the expected character positions" styleClass="muted-label"/>
-                <TextFlow fx:id="typedDiffTextFlow" styleClass="passage-text-flow"/>
+                <ScrollPane fitToWidth="true" prefHeight="170" maxHeight="220" styleClass="passage-scroll, card-elevated">
+                    <TextFlow fx:id="typedDiffTextFlow" styleClass="passage-text-flow"/>
+                </ScrollPane>
             </VBox>
         </HBox>
 

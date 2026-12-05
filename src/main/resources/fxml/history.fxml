@@ -14,13 +14,14 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fitToWidth="true" styleClass="content-scroll">
     <VBox styleClass="page-container">
         <!-- Filter Toolbar -->
-        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="card">
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card">
             <VBox spacing="2">
                 <Label text="Performance History &amp; Analytics" styleClass="section-title"/>
                 <Label fx:id="summaryCountLabel" text="Loading records..." styleClass="muted-label"/>
@@ -30,14 +31,15 @@
 
             <VBox spacing="3">
                 <Label text="Category Filter" styleClass="muted-label"/>
-                <ComboBox fx:id="categoryFilterCombo" prefWidth="175"/>
+                <ComboBox fx:id="categoryFilterCombo" prefWidth="165"/>
             </VBox>
 
             <VBox spacing="3">
                 <Label text="Session Mode" styleClass="muted-label"/>
-                <ComboBox fx:id="modeFilterCombo" prefWidth="145"/>
+                <ComboBox fx:id="modeFilterCombo" prefWidth="135"/>
             </VBox>
 
+            <Button fx:id="exportCsvButton" text="Export CSV" onAction="#handleExportCsv" styleClass="btn-secondary"/>
             <Button fx:id="inspectButton" text="Inspect Selected" onAction="#handleInspectSelected"
                     disable="true" styleClass="btn-primary"/>
         </HBox>
@@ -49,27 +51,35 @@
             <VBox HBox.hgrow="ALWAYS" prefWidth="480" spacing="8" styleClass="card">
                 <Label text="WPM Improvement Over Time" styleClass="section-title"/>
                 <Label text="Standard WPM and Net WPM progression across filtered tests" styleClass="muted-label"/>
-                <LineChart fx:id="wpmTrendChart" animated="false" prefHeight="255">
-                    <xAxis>
-                        <CategoryAxis label="Test Session"/>
-                    </xAxis>
-                    <yAxis>
-                        <NumberAxis label="WPM"/>
-                    </yAxis>
-                </LineChart>
+                <StackPane prefHeight="255">
+                    <LineChart fx:id="wpmTrendChart" animated="false" prefHeight="255">
+                        <xAxis>
+                            <CategoryAxis label="Test Session"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="WPM"/>
+                        </yAxis>
+                    </LineChart>
+                    <Label fx:id="emptyWpmChartLabel" text="No sessions match the current filter."
+                           styleClass="muted-label" visible="false" managed="false"/>
+                </StackPane>
             </VBox>
 
             <VBox HBox.hgrow="ALWAYS" prefWidth="480" spacing="8" styleClass="card">
                 <Label text="Accuracy Improvement Over Time" styleClass="section-title"/>
                 <Label text="Precision trend across filtered sessions" styleClass="muted-label"/>
-                <AreaChart fx:id="accuracyTrendChart" animated="false" prefHeight="255">
-                    <xAxis>
-                        <CategoryAxis label="Test Session"/>
-                    </xAxis>
-                    <yAxis>
-                        <NumberAxis label="Accuracy (%)" autoRanging="false" lowerBound="50" upperBound="100" tickUnit="10"/>
-                    </yAxis>
-                </AreaChart>
+                <StackPane prefHeight="255">
+                    <AreaChart fx:id="accuracyTrendChart" animated="false" prefHeight="255">
+                        <xAxis>
+                            <CategoryAxis label="Test Session"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="accuracyYAxis" label="Accuracy (%)" autoRanging="false" lowerBound="0" upperBound="100" tickUnit="20"/>
+                        </yAxis>
+                    </AreaChart>
+                    <Label fx:id="emptyAccChartLabel" text="No sessions match the current filter."
+                           styleClass="muted-label" visible="false" managed="false"/>
+                </StackPane>
             </VBox>
         </HBox>
 
@@ -77,14 +87,18 @@
         <VBox spacing="8" styleClass="card">
             <Label text="Performance Comparison by Passage Category" styleClass="section-title"/>
             <Label text="Average WPM vs Best WPM across categories (Timed Tests)" styleClass="muted-label"/>
-            <BarChart fx:id="categoryComparisonChart" animated="false" prefHeight="240">
-                <xAxis>
-                    <CategoryAxis label="Passage Category"/>
-                </xAxis>
-                <yAxis>
-                    <NumberAxis label="WPM"/>
-                </yAxis>
-            </BarChart>
+            <StackPane prefHeight="240">
+                <BarChart fx:id="categoryComparisonChart" animated="false" prefHeight="240">
+                    <xAxis>
+                        <CategoryAxis label="Passage Category"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="WPM"/>
+                    </yAxis>
+                </BarChart>
+                <Label fx:id="emptyCategoryChartLabel" text="Complete timed tests to compare performance across categories."
+                       styleClass="muted-label" visible="false" managed="false"/>
+            </StackPane>
         </VBox>
 
         <!-- Historical Records Table -->

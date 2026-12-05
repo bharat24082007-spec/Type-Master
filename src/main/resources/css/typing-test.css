@@ -4,31 +4,31 @@
 
 .metric-chip {
     -fx-background-color: -tm-bg-surface;
-    -fx-background-radius: 12;
+    -fx-background-radius: 10;
     -fx-border-color: -tm-border;
-    -fx-border-radius: 12;
+    -fx-border-radius: 10;
     -fx-border-width: 1;
-    -fx-padding: 12 16 12 16;
+    -fx-padding: 11 15 11 15;
     -fx-spacing: 3;
 }
 
 .metric-chip-label {
-    -fx-font-size: 11px;
-    -fx-font-weight: 600;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 700;
     -fx-text-fill: -tm-text-muted;
 }
 
 .metric-chip-value {
-    -fx-font-size: 22px;
+    -fx-font-size: 21px;
     -fx-font-weight: bold;
     -fx-text-fill: -tm-text-primary;
 }
 
 .timer-value {
-    -fx-font-size: 24px;
+    -fx-font-size: 23px;
     -fx-font-weight: bold;
     -fx-font-family: "Consolas", "Cascadia Mono", monospace;
-    -fx-text-fill: -tm-accent-hover;
+    -fx-text-fill: -tm-accent-fg;
 }
 
 .timer-warning {
@@ -41,11 +41,11 @@
 
 .passage-card {
     -fx-background-color: -tm-bg-surface;
-    -fx-background-radius: 16;
+    -fx-background-radius: 14;
     -fx-border-color: -tm-border;
-    -fx-border-radius: 16;
+    -fx-border-radius: 14;
     -fx-border-width: 1.5;
-    -fx-padding: 22 26 22 26;
+    -fx-padding: 20 26 20 26;
 }
 
 .passage-card-active {
@@ -63,13 +63,13 @@
 }
 
 .passage-text-flow {
-    -fx-line-spacing: 8px;
+    -fx-line-spacing: 9px;
 }
 
 /* Character-by-character live highlighting */
 .char-base {
     -fx-font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
-    -fx-font-size: 20px;
+    -fx-font-size: 20.5px;
 }
 
 .char-correct {
@@ -84,7 +84,7 @@
 }
 
 .char-current {
-    -fx-fill: -tm-accent-hover;
+    -fx-fill: -tm-accent-fg;
     -fx-font-weight: bold;
     -fx-underline: true;
 }
@@ -99,9 +99,9 @@
     -fx-background-color: -tm-bg-input;
     -fx-text-fill: -tm-text-primary;
     -fx-border-color: -tm-border;
-    -fx-border-radius: 12;
-    -fx-background-radius: 12;
-    -fx-padding: 14 16 14 16;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 16 12 16;
 }
 
 .typing-input:focused {
@@ -115,7 +115,7 @@
     -fx-border-color: -tm-border;
     -fx-border-radius: 999;
     -fx-background-radius: 999;
-    -fx-padding: 7 16 7 16;
+    -fx-padding: 6 15 6 15;
     -fx-font-size: 12.5px;
     -fx-font-weight: 600;
     -fx-cursor: hand;
@@ -123,8 +123,9 @@
 
 .mode-pill-selected {
     -fx-background-color: -tm-accent;
-    -fx-text-fill: #FFFFFF;
+    -fx-text-fill: -tm-accent-text;
     -fx-border-color: -tm-accent;
+    -fx-font-weight: bold;
 }
 
 .paused-banner {
@@ -133,4 +134,15 @@
     -fx-border-radius: 10;
     -fx-background-radius: 10;
     -fx-padding: 10 16 10 16;
+}
+
+.kbd-hint {
+    -fx-background-color: -tm-bg-elevated;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 2 7 2 7;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 11px;
+    -fx-text-fill: -tm-text-secondary;
 }

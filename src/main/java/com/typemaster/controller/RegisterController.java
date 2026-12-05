@@ -30,6 +30,7 @@ public class RegisterController {
     @FXML private Button registerButton;
     @FXML private Button themeButton;
     @FXML private Label errorLabel;
+    @FXML private Label strengthLabel;
 
     private boolean passwordVisible = false;
 
@@ -42,7 +43,29 @@ public class RegisterController {
     public void initialize() {
         visiblePasswordField.textProperty().bindBidirectional(passwordField.textProperty());
         visibleConfirmPasswordField.textProperty().bindBidirectional(confirmPasswordField.textProperty());
+        passwordField.textProperty().addListener((obs, o, newVal) -> updatePasswordStrength(newVal));
         updateThemeButtonText();
+    }
+
+    private void updatePasswordStrength(String pwd) {
+        strengthLabel.getStyleClass().removeAll("strength-weak", "strength-fair", "strength-strong");
+        if (pwd == null || pwd.isEmpty()) {
+            strengthLabel.setText("");
+            return;
+        }
+        boolean hasLetter = pwd.chars().anyMatch(Character::isLetter);
+        boolean hasDigit = pwd.chars().anyMatch(Character::isDigit);
+        boolean hasSpecial = pwd.chars().anyMatch(c -> !Character.isLetterOrDigit(c));
+        if (pwd.length() >= 10 && hasLetter && hasDigit && hasSpecial) {
+            strengthLabel.setText("Strength: Strong");
+            strengthLabel.getStyleClass().add("strength-strong");
+        } else if (pwd.length() >= 6 && hasLetter && hasDigit) {
+            strengthLabel.setText("Strength: Fair");
+            strengthLabel.getStyleClass().add("strength-fair");
+        } else {
+            strengthLabel.setText("Strength: Weak");
+            strengthLabel.getStyleClass().add("strength-weak");
+        }
     }
 
     @FXML

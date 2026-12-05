@@ -106,13 +106,22 @@ public class NavigationManager {
     }
 
     public void navigateToTypingTest(boolean practiceMode, String preferredCategory, Passage preferredPassage) {
+        navigateToTypingTest(practiceMode, preferredCategory, preferredPassage, null, null);
+    }
+
+    public void navigateToTypingTest(
+            boolean practiceMode,
+            String preferredCategory,
+            Passage preferredPassage,
+            Integer preferredDuration,
+            String preferredLength) {
         if (!runGuardIfPresent()) {
             return;
         }
         Screen screen = practiceMode ? Screen.PRACTICE : Screen.TYPING_TEST;
         currentScreen = screen;
         TypingTestController controller = new TypingTestController(
-                this, context, practiceMode, preferredCategory, preferredPassage);
+                this, context, practiceMode, preferredCategory, preferredPassage, preferredDuration, preferredLength);
         String title = practiceMode ? "Practice Mode" : "Typing Speed Test";
         loadIntoShell("/fxml/typing-test.fxml", controller, screen, title);
     }

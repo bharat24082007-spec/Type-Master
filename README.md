@@ -19,7 +19,8 @@ TypeMaster is a native Java desktop application built with **JavaFX**, **JavaFX 
   - Rule-based skill recommendations tailored to actual user performance.
 - **Interactive Typing Test & Practice Mode (`typing-test.fxml`)**
   - Dual modes: **Timed Test** (30s, 60s, 2m, 5m) and untimed **Practice Mode**.
-  - 20 seeded passages across 5 categories: `Beginner`, `Intermediate`, `Advanced`, `Programming`, and `General Knowledge`.
+  - 36 seeded passages (Short, Medium, and Long) across 5 categories: `Beginner`, `Intermediate`, `Advanced`, `Programming`, and `General Knowledge`, with a dedicated **Length filter** (`All`, `Short`, `Medium`, `Long`).
+  - Keyboard shortcuts: `Ctrl+P` to Pause/Resume and `Ctrl+R` to Restart.
   - Real-time character-by-character highlighting (correct, incorrect, current cursor position, remaining text) with auto-scrolling.
   - Live telemetry: Countdown/elapsed timer, Live WPM, Accuracy, Typed/Correct/Incorrect characters, and Progress bar.
   - Controls: Start, Pause, Resume, Restart, and Randomize Passage.
@@ -35,12 +36,12 @@ TypeMaster is a native Java desktop application built with **JavaFX**, **JavaFX 
   - Expandable Detailed Performance Report with formula breakdown, most-missed characters, and rule-based recommendations.
   - Actions: Retake Test, Try Another Passage, View Detailed Report, and Return to Dashboard.
 - **History & Analytics (`history.fxml`)**
-  - Filterable test history table by Category and Session Mode (Timed vs Practice).
+  - Filterable test history table by Category and Session Mode (Timed vs Practice), plus **Export CSV**.
   - Three JavaFX Charts: WPM Improvement Over Time (`LineChart`), Accuracy Improvement Over Time (`AreaChart`), and Category Performance Comparison (`BarChart`).
   - Select or double-click any historical test to open its full report.
 - **Profile & Preferences (`profile.fxml`)**
-  - Account details, lifetime summary metrics, display name editing, and password change flow.
-  - Persistent preferences: Dark / Light theme toggle, default test duration, and default passage category.
+  - Account details, lifetime summary metrics, display name editing, and password change flow with show/hide toggles.
+  - Persistent preferences: Obsidian & Amber (Dark) / Warm Paper & Graphite (Light) themes, default test duration, and default passage category.
 
 ---
 
@@ -117,7 +118,7 @@ No manual database installation is required. On application startup, `DatabaseIn
 1. Creates the SQLite database file at `~/.typemaster/typemaster.db` (configurable via `-Dtypemaster.db.path=<path>`).
 2. Enables `PRAGMA foreign_keys = ON` and `PRAGMA busy_timeout = 5000`.
 3. Creates the 5 tables: `users`, `passages`, `typing_tests`, `typing_statistics`, and `user_preferences`.
-4. Seeds 20 passages across all 5 categories if `passages` is empty.
+4. Seeds 36 Short, Medium, and Long passages across all 5 categories (inserting any missing titles on startup).
 
 ---
 

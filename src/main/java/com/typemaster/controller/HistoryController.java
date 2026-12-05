@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.scene.chart.AreaChart;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
+import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -19,7 +20,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
+import javafx.stage.FileChooser;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -43,11 +49,16 @@ public class HistoryController {
     @FXML private Label errorBanner;
     @FXML private ComboBox<String> categoryFilterCombo;
     @FXML private ComboBox<String> modeFilterCombo;
+    @FXML private Button exportCsvButton;
     @FXML private Button inspectButton;
 
     @FXML private LineChart<String, Number> wpmTrendChart;
     @FXML private AreaChart<String, Number> accuracyTrendChart;
+    @FXML private NumberAxis accuracyYAxis;
     @FXML private BarChart<String, Number> categoryComparisonChart;
+    @FXML private Label emptyWpmChartLabel;
+    @FXML private Label emptyAccChartLabel;
+    @FXML private Label emptyCategoryChartLabel;
 
     @FXML private TableView<TypingTest> historyTable;
     @FXML private TableColumn<TypingTest, String> colDate;
@@ -61,6 +72,7 @@ public class HistoryController {
     @FXML private TableColumn<TypingTest, String> colRating;
 
     private List<TypingTest> allTests = List.of();
+    private List<TypingTest> filteredTests = List.of();
     private List<TestRepository.CategorySummary> categorySummaries = List.of();
 
     private record HistoryPayload(
@@ -175,7 +187,9 @@ public class HistoryController {
                 })
                 .toList();
 
+        this.filteredTests = filtered;
         historyTable.getItems().setAll(filtered);
+        exportCsvButton.setDisable(filtered.isEmpty());
         summaryCountLabel.setText(String.format("Showing %d of %d recorded sessions", filtered.size(), allTests.size()));
         populateTimeSeriesCharts(filtered);
     }
@@ -184,12 +198,29 @@ public class HistoryController {
         wpmTrendChart.getData().clear();
         accuracyTrendChart.getData().clear();
 
-        if (filteredNewestFirst.isEmpty()) {
+        boolean empty = filteredNewestFirst.isEmpty();
+        wpmTrendChart.setVisible(!empty);
+        accuracyTrendChart.setVisible(!empty);
+        emptyWpmChartLabel.setVisible(empty);
+        emptyWpmChartLabel.setManaged(empty);
+        emptyAccChartLabel.setVisible(empty);
+        emptyAccChartLabel.setManaged(empty);
+
+        if (empty) {
             return;
         }
 
         List<TypingTest> chronological = new ArrayList<>(filteredNewestFirst.stream().limit(25).toList());
         Collections.reverse(chronological);
+
+        double minAcc = chronological.stream().mapToDouble(TypingTest::getAccuracy).min().orElse(0.0);
+        double lower = Math.max(0.0, Math.floor((minAcc - 5.0) / 10.0) * 10.0);
+        if (lower >= 100.0) {
+            lower = 80.0;
+        }
+        accuracyYAxis.setLowerBound(lower);
+        accuracyYAxis.setUpperBound(100.0);
+        accuracyYAxis.setTickUnit(Math.max(5.0, (100.0 - lower) / 5.0));
 
         XYChart.Series<String, Number> wpmSeries = new XYChart.Series<>();
         wpmSeries.setName("Standard WPM");
@@ -216,7 +247,11 @@ public class HistoryController {
 
     private void populateCategoryComparisonChart() {
         categoryComparisonChart.getData().clear();
-        if (categorySummaries.isEmpty()) {
+        boolean empty = categorySummaries.isEmpty();
+        categoryComparisonChart.setVisible(!empty);
+        emptyCategoryChartLabel.setVisible(empty);
+        emptyCategoryChartLabel.setManaged(empty);
+        if (empty) {
             return;
         }
 
@@ -233,6 +268,44 @@ public class HistoryController {
 
         categoryComparisonChart.getData().add(avgSeries);
         categoryComparisonChart.getData().add(bestSeries);
+    }
+
+    @FXML
+    private void handleExportCsv() {
+        if (filteredTests.isEmpty()) {
+            return;
+        }
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Export Typing History as CSV");
+        chooser.setInitialFileName("typemaster-history.csv");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files (*.csv)", "*.csv"));
+        File file = chooser.showSaveDialog(navigation.getPrimaryStage());
+        if (file == null) {
+            return;
+        }
+        try (BufferedWriter writer = Files.newBufferedWriter(file.toPath(), StandardCharsets.UTF_8)) {
+            writer.write("Date,Passage,Category,Mode,WPM,NetWPM,AccuracyPct,ErrorPct,TotalChars,CorrectChars,IncorrectChars,ElapsedSeconds,Rating");
+            writer.newLine();
+            for (TypingTest t : filteredTests) {
+                writer.write(String.format("\"%s\",\"%s\",\"%s\",%s,%.2f,%.2f,%.2f,%.2f,%d,%d,%d,%.2f,%s",
+                        t.getCompletedAt() != null ? t.getCompletedAt().format(DATE_FORMAT) : "",
+                        t.getPassageTitle().replace("\"", "\"\""),
+                        t.getPassageCategory().replace("\"", "\"\""),
+                        t.isPracticeMode() ? "Practice" : "Timed",
+                        t.getGrossWpm(),
+                        t.getNetWpm(),
+                        t.getAccuracy(),
+                        t.getErrorPercentage(),
+                        t.getTotalChars(),
+                        t.getCorrectChars(),
+                        t.getIncorrectChars(),
+                        t.getElapsedSeconds(),
+                        t.getPerformanceRating()));
+                writer.newLine();
+            }
+        } catch (Exception ex) {
+            showError("Failed to export CSV: " + ex.getMessage());
+        }
     }
 
     @FXML

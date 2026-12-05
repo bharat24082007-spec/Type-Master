@@ -6,69 +6,78 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
 <HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="auth-root">
-    <!-- Left Branding & Feature Hero -->
-    <VBox spacing="26" HBox.hgrow="ALWAYS" prefWidth="520" styleClass="auth-hero-pane">
+    <!-- Left Tactile Typing Showcase -->
+    <VBox spacing="24" HBox.hgrow="ALWAYS" prefWidth="520" styleClass="auth-hero-pane">
         <HBox alignment="CENTER_LEFT" spacing="12">
-            <StackPane style="-fx-background-color: #6366F1; -fx-background-radius: 12; -fx-min-width: 44; -fx-min-height: 44;">
+            <StackPane styleClass="brand-mark" style="-fx-min-width: 42; -fx-min-height: 42;">
                 <SVGPath content="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm2 4v2h2v-2H6zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2zm-6 4v2h8v-2H8z"
-                         fill="#FFFFFF" scaleX="1.15" scaleY="1.15"/>
+                         styleClass="brand-mark-icon" scaleX="1.1" scaleY="1.1"/>
             </StackPane>
-            <VBox spacing="2">
-                <Label text="TypeMaster" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <VBox spacing="1">
+                <Label text="TypeMaster" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
                 <Label text="Interactive Typing Speed Evaluation System" styleClass="muted-label"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
             <Button fx:id="themeButton" text="Light Mode" onAction="#handleToggleTheme" styleClass="btn-secondary"/>
         </HBox>
 
-        <VBox spacing="10" style="-fx-padding: 18 0 6 0;">
-            <Label text="Precision Typing Metrics. Built for Measurable Mastery."
+        <VBox spacing="10" style="-fx-padding: 14 0 4 0;">
+            <Label text="Measure every keystroke. Master speed and accuracy."
                    wrapText="true"
-                   style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
-            <Label text="Track real-time WPM, keystroke accuracy, historical trends, and rule-based coaching in a fast, distraction-free desktop workspace."
+                   style="-fx-font-size: 29px; -fx-font-weight: bold;"/>
+            <Label text="A focused desktop typing workbench with real-time error highlighting, multi-length passages, SQLite history, and rule-based skill diagnostics."
                    wrapText="true"
                    styleClass="page-subtitle"
-                   style="-fx-font-size: 14.5px;"/>
+                   style="-fx-font-size: 14px;"/>
         </VBox>
 
-        <VBox spacing="12">
-            <HBox spacing="14" alignment="CENTER_LEFT" styleClass="auth-feature-item">
-                <SVGPath content="M13 2L3 14h7l-1 8 10-12h-7l1-8z" fill="#6366F1" scaleX="1.1" scaleY="1.1"/>
-                <VBox spacing="2">
-                    <Label text="Real-Time Character Evaluation" style="-fx-font-weight: bold; -fx-font-size: 13.5px;"/>
-                    <Label text="Instant visual feedback on every keystroke, live WPM, and accurate backspace handling."
-                           wrapText="true" styleClass="muted-label"/>
-                </VBox>
-            </HBox>
+        <!-- Tactile Keycap Strip -->
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="T" styleClass="keycap, keycap-accent"/>
+            <Label text="Y" styleClass="keycap"/>
+            <Label text="P" styleClass="keycap"/>
+            <Label text="E" styleClass="keycap"/>
+            <Label text=" " style="-fx-min-width: 6;"/>
+            <Label text="M" styleClass="keycap, keycap-accent"/>
+            <Label text="A" styleClass="keycap"/>
+            <Label text="S" styleClass="keycap"/>
+            <Label text="T" styleClass="keycap"/>
+            <Label text="E" styleClass="keycap"/>
+            <Label text="R" styleClass="keycap"/>
+        </HBox>
 
-            <HBox spacing="14" alignment="CENTER_LEFT" styleClass="auth-feature-item">
-                <SVGPath content="M3 3v18h18v-2H5V3H3zm4 12l4-4 3 3 5-6 1.5 1.2L14 17l-3-3-2.5 2.5L7 15z" fill="#10B981" scaleX="1.1" scaleY="1.1"/>
-                <VBox spacing="2">
-                    <Label text="SQLite Persistent Analytics" style="-fx-font-weight: bold; -fx-font-size: 13.5px;"/>
-                    <Label text="Every timed test is saved locally with WPM &amp; accuracy trend charts and category breakdowns."
-                           wrapText="true" styleClass="muted-label"/>
-                </VBox>
+        <!-- Sample Evaluation Preview Card -->
+        <VBox spacing="10" styleClass="auth-feature-item">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="LIVE ENGINE PREVIEW" styleClass="metric-chip-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="74.2 WPM  •  96.8% ACC" style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -tm-accent-fg;"/>
             </HBox>
+            <HBox spacing="0" alignment="CENTER_LEFT" style="-fx-padding: 6 0 2 0;">
+                <Label text="Clean rhythm builds " style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 15px; -fx-text-fill: -tm-success;"/>
+                <Label text="lasing" style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 15px; -fx-text-fill: -tm-danger; -fx-underline: true; -fx-font-weight: bold;"/>
+                <Label text=" speed" style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 15px; -fx-text-fill: -tm-accent-fg; -fx-underline: true;"/>
+                <Label text=" over time." style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 15px; -fx-text-fill: -tm-text-muted;"/>
+            </HBox>
+            <Label text="Short sprints, medium drills, and long endurance passages across 5 categories."
+                   wrapText="true" styleClass="muted-label"/>
+        </VBox>
 
-            <HBox spacing="14" alignment="CENTER_LEFT" styleClass="auth-feature-item">
-                <SVGPath content="M12 2a7 7 0 0 1 4 12.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26A7 7 0 0 1 12 2zm-3 18h6v2H9v-2z" fill="#38BDF8" scaleX="1.1" scaleY="1.1"/>
-                <VBox spacing="2">
-                    <Label text="Actionable Skill Recommendations" style="-fx-font-weight: bold; -fx-font-size: 13.5px;"/>
-                    <Label text="Rule-based diagnostics highlight missed characters, pacing issues, and readiness for advanced passages."
-                           wrapText="true" styleClass="muted-label"/>
-                </VBox>
-            </HBox>
+        <VBox spacing="6" styleClass="auth-feature-item">
+            <Label text="Built for Authentic Measurement" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+            <Label text="• Timed (30s, 60s, 2m, 5m) and untimed Practice modes" styleClass="muted-label"/>
+            <Label text="• Anti-manipulation timer with pause lock and paste protection" styleClass="muted-label"/>
+            <Label text="• Local SQLite analytics with WPM, accuracy, and category charts" styleClass="muted-label"/>
         </VBox>
 
         <Region VBox.vgrow="ALWAYS"/>
-        <Label text="JavaFX Desktop Application  |  SQLite Local Persistence  |  v1.0.0" styleClass="brand-tag"/>
+        <Label text="Native JavaFX Desktop App  |  SQLite Storage  |  v1.0.0" styleClass="brand-tag"/>
     </VBox>
 
     <!-- Right Sign-In Form -->
@@ -76,10 +85,10 @@
         <padding>
             <Insets top="40" right="48" bottom="40" left="48"/>
         </padding>
-        <VBox maxWidth="430" spacing="18" styleClass="auth-card" StackPane.alignment="CENTER">
+        <VBox maxWidth="420" spacing="18" styleClass="auth-card" StackPane.alignment="CENTER">
             <VBox spacing="4">
-                <Label text="Welcome back" styleClass="page-title"/>
-                <Label text="Sign in to access your typing dashboard and test history." styleClass="page-subtitle"/>
+                <Label text="Sign in to TypeMaster" styleClass="page-title"/>
+                <Label text="Enter your credentials to load your personal dashboard." styleClass="page-subtitle"/>
             </VBox>
 
             <Label fx:id="errorLabel" managed="false" visible="false" wrapText="true" styleClass="error-banner"/>

@@ -80,6 +80,7 @@ class FxScreensSmokeTest {
                 nav.enterAuthenticatedShell();
                 nav.navigateToDashboard();
                 nav.navigateToTypingTest(false, "Intermediate", passage);
+                nav.navigateToTypingTest(false, "Beginner", null, 30, "Short");
                 nav.navigateToTypingTest(true, "Beginner", null);
                 nav.navigateToResults(savedTest, result, passage, false);
                 nav.navigateToHistory();

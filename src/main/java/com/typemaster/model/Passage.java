@@ -71,8 +71,19 @@ public class Passage {
         this.difficultyLevel = difficultyLevel;
     }
 
+    public String getLengthLabel() {
+        int effectiveChars = content != null ? content.trim().length() : wordCount * 5;
+        if (effectiveChars <= 145) {
+            return "Short";
+        }
+        if (effectiveChars <= 365) {
+            return "Medium";
+        }
+        return "Long";
+    }
+
     @Override
     public String toString() {
-        return title + " (" + wordCount + " words)";
+        return title + " [" + getLengthLabel() + " • " + wordCount + "w]";
     }
 }

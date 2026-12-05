@@ -15,43 +15,43 @@
     <!-- Left Branding Pane -->
     <VBox spacing="24" HBox.hgrow="ALWAYS" prefWidth="500" styleClass="auth-hero-pane">
         <HBox alignment="CENTER_LEFT" spacing="12">
-            <StackPane style="-fx-background-color: #6366F1; -fx-background-radius: 12; -fx-min-width: 44; -fx-min-height: 44;">
+            <StackPane styleClass="brand-mark" style="-fx-min-width: 42; -fx-min-height: 42;">
                 <SVGPath content="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm2 4v2h2v-2H6zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2zm-6 4v2h8v-2H8z"
-                         fill="#FFFFFF" scaleX="1.15" scaleY="1.15"/>
+                         styleClass="brand-mark-icon" scaleX="1.1" scaleY="1.1"/>
             </StackPane>
-            <VBox spacing="2">
-                <Label text="TypeMaster" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <VBox spacing="1">
+                <Label text="TypeMaster" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
                 <Label text="Create Your Personal Profile" styleClass="muted-label"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
             <Button fx:id="themeButton" text="Light Mode" onAction="#handleToggleTheme" styleClass="btn-secondary"/>
         </HBox>
 
-        <VBox spacing="10" style="-fx-padding: 18 0 6 0;">
+        <VBox spacing="10" style="-fx-padding: 14 0 4 0;">
             <Label text="Build Speed Through Verified Accuracy." wrapText="true"
                    style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
-            <Label text="Your profile stores every timed session, tracks your personal best WPM, and saves your preferred dark/light workspace."
-                   wrapText="true" styleClass="page-subtitle" style="-fx-font-size: 14.5px;"/>
+            <Label text="Your profile tracks every completed test, personal best WPM, accuracy trend, and preferred workspace theme locally in SQLite."
+                   wrapText="true" styleClass="page-subtitle" style="-fx-font-size: 14px;"/>
         </VBox>
 
-        <VBox spacing="12" styleClass="auth-feature-item">
-            <Label text="Account Requirements" style="-fx-font-weight: bold; -fx-font-size: 13.5px;"/>
+        <VBox spacing="10" styleClass="auth-feature-item">
+            <Label text="Account Rules" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
             <Label text="• Username: 3-24 characters (letters, numbers, '.', '-', '_')" styleClass="muted-label"/>
             <Label text="• Display Name: 2-40 characters shown on your dashboard" styleClass="muted-label"/>
             <Label text="• Password: Minimum 6 characters with at least one letter and one number" styleClass="muted-label"/>
-            <Label text="• Passwords are salted and hashed locally with PBKDF2-HMAC-SHA256" styleClass="muted-label"/>
+            <Label text="• Salted PBKDF2-HMAC-SHA256 hashing — plain-text passwords are never stored" styleClass="muted-label"/>
         </VBox>
 
         <Region VBox.vgrow="ALWAYS"/>
-        <Label text="All data stays securely on your computer in SQLite." styleClass="brand-tag"/>
+        <Label text="All data stays locally on your machine." styleClass="brand-tag"/>
     </VBox>
 
     <!-- Right Registration Form -->
     <StackPane HBox.hgrow="ALWAYS" prefWidth="540">
         <padding>
-            <Insets top="30" right="48" bottom="30" left="48"/>
+            <Insets top="28" right="48" bottom="28" left="48"/>
         </padding>
-        <VBox maxWidth="450" spacing="14" styleClass="auth-card" StackPane.alignment="CENTER">
+        <VBox maxWidth="440" spacing="13" styleClass="auth-card" StackPane.alignment="CENTER">
             <VBox spacing="4">
                 <Label text="Create Account" styleClass="page-title"/>
                 <Label text="Set up your TypeMaster account to start tracking progress." styleClass="page-subtitle"/>
@@ -61,16 +61,20 @@
 
             <VBox spacing="5">
                 <Label text="Username" styleClass="field-label"/>
-                <TextField fx:id="usernameField" promptText="e.g., alex_typedev"/>
+                <TextField fx:id="usernameField" promptText="e.g., bharat_dev"/>
             </VBox>
 
             <VBox spacing="5">
                 <Label text="Display Name" styleClass="field-label"/>
-                <TextField fx:id="displayNameField" promptText="e.g., Alex Morgan"/>
+                <TextField fx:id="displayNameField" promptText="e.g., Bharat"/>
             </VBox>
 
             <VBox spacing="5">
-                <Label text="Password" styleClass="field-label"/>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Password" styleClass="field-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="strengthLabel" text="" styleClass="muted-label"/>
+                </HBox>
                 <HBox spacing="8" alignment="CENTER_LEFT">
                     <StackPane HBox.hgrow="ALWAYS">
                         <PasswordField fx:id="passwordField" promptText="At least 6 chars (letters + numbers)"/>
