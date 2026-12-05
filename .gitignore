@@ -1,0 +1,34 @@
+# Maven build output
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# Compiled class files & packages
+*.class
+*.jar
+*.war
+*.ear
+
+# SQLite local database files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+hs_err_pid*

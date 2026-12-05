@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Typing Test Arena & Real-Time Evaluation Styles
+   ========================================================================== */
+
+.metric-chip {
+    -fx-background-color: -tm-bg-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 12 16 12 16;
+    -fx-spacing: 3;
+}
+
+.metric-chip-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -tm-text-muted;
+}
+
+.metric-chip-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -tm-text-primary;
+}
+
+.timer-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas", "Cascadia Mono", monospace;
+    -fx-text-fill: -tm-accent-hover;
+}
+
+.timer-warning {
+    -fx-text-fill: -tm-warning;
+}
+
+.timer-critical {
+    -fx-text-fill: -tm-danger;
+}
+
+.passage-card {
+    -fx-background-color: -tm-bg-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 16;
+    -fx-border-width: 1.5;
+    -fx-padding: 22 26 22 26;
+}
+
+.passage-card-active {
+    -fx-border-color: -tm-accent;
+}
+
+.passage-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-width: 0;
+}
+
+.passage-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.passage-text-flow {
+    -fx-line-spacing: 8px;
+}
+
+/* Character-by-character live highlighting */
+.char-base {
+    -fx-font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+    -fx-font-size: 20px;
+}
+
+.char-correct {
+    -fx-fill: -tm-success;
+    -fx-font-weight: 600;
+}
+
+.char-incorrect {
+    -fx-fill: -tm-danger;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+}
+
+.char-current {
+    -fx-fill: -tm-accent-hover;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+}
+
+.char-remaining {
+    -fx-fill: -tm-text-secondary;
+}
+
+.typing-input {
+    -fx-font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+    -fx-font-size: 16px;
+    -fx-background-color: -tm-bg-input;
+    -fx-text-fill: -tm-text-primary;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16 14 16;
+}
+
+.typing-input:focused {
+    -fx-border-color: -tm-accent;
+    -fx-border-width: 1.5;
+}
+
+.mode-pill {
+    -fx-background-color: -tm-bg-elevated;
+    -fx-text-fill: -tm-text-secondary;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-padding: 7 16 7 16;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.mode-pill-selected {
+    -fx-background-color: -tm-accent;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: -tm-accent;
+}
+
+.paused-banner {
+    -fx-background-color: -tm-warning-soft;
+    -fx-border-color: -tm-warning;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 16 10 16;
+}

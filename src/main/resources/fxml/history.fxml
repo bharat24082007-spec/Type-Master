@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true" styleClass="content-scroll">
+    <VBox styleClass="page-container">
+        <!-- Filter Toolbar -->
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="card">
+            <VBox spacing="2">
+                <Label text="Performance History &amp; Analytics" styleClass="section-title"/>
+                <Label fx:id="summaryCountLabel" text="Loading records..." styleClass="muted-label"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox spacing="3">
+                <Label text="Category Filter" styleClass="muted-label"/>
+                <ComboBox fx:id="categoryFilterCombo" prefWidth="175"/>
+            </VBox>
+
+            <VBox spacing="3">
+                <Label text="Session Mode" styleClass="muted-label"/>
+                <ComboBox fx:id="modeFilterCombo" prefWidth="145"/>
+            </VBox>
+
+            <Button fx:id="inspectButton" text="Inspect Selected" onAction="#handleInspectSelected"
+                    disable="true" styleClass="btn-primary"/>
+        </HBox>
+
+        <Label fx:id="errorBanner" managed="false" visible="false" wrapText="true" styleClass="error-banner"/>
+
+        <!-- Charts Row 1: WPM Over Time & Accuracy Over Time -->
+        <HBox spacing="18">
+            <VBox HBox.hgrow="ALWAYS" prefWidth="480" spacing="8" styleClass="card">
+                <Label text="WPM Improvement Over Time" styleClass="section-title"/>
+                <Label text="Standard WPM and Net WPM progression across filtered tests" styleClass="muted-label"/>
+                <LineChart fx:id="wpmTrendChart" animated="false" prefHeight="255">
+                    <xAxis>
+                        <CategoryAxis label="Test Session"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="WPM"/>
+                    </yAxis>
+                </LineChart>
+            </VBox>
+
+            <VBox HBox.hgrow="ALWAYS" prefWidth="480" spacing="8" styleClass="card">
+                <Label text="Accuracy Improvement Over Time" styleClass="section-title"/>
+                <Label text="Precision trend across filtered sessions" styleClass="muted-label"/>
+                <AreaChart fx:id="accuracyTrendChart" animated="false" prefHeight="255">
+                    <xAxis>
+                        <CategoryAxis label="Test Session"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Accuracy (%)" autoRanging="false" lowerBound="50" upperBound="100" tickUnit="10"/>
+                    </yAxis>
+                </AreaChart>
+            </VBox>
+        </HBox>
+
+        <!-- Charts Row 2: Category Performance Comparison -->
+        <VBox spacing="8" styleClass="card">
+            <Label text="Performance Comparison by Passage Category" styleClass="section-title"/>
+            <Label text="Average WPM vs Best WPM across categories (Timed Tests)" styleClass="muted-label"/>
+            <BarChart fx:id="categoryComparisonChart" animated="false" prefHeight="240">
+                <xAxis>
+                    <CategoryAxis label="Passage Category"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="WPM"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+
+        <!-- Historical Records Table -->
+        <VBox spacing="10" styleClass="card">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Completed Test Records" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Select a row and click 'Inspect Selected' (or double-click)" styleClass="muted-label"/>
+            </HBox>
+
+            <TableView fx:id="historyTable" prefHeight="290">
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date &amp; Time" prefWidth="150"/>
+                    <TableColumn fx:id="colPassage" text="Passage" prefWidth="200"/>
+                    <TableColumn fx:id="colCategory" text="Category" prefWidth="135"/>
+                    <TableColumn fx:id="colMode" text="Mode" prefWidth="90"/>
+                    <TableColumn fx:id="colWpm" text="WPM" prefWidth="80"/>
+                    <TableColumn fx:id="colNetWpm" text="Net WPM" prefWidth="85"/>
+                    <TableColumn fx:id="colAccuracy" text="Accuracy" prefWidth="90"/>
+                    <TableColumn fx:id="colDuration" text="Duration" prefWidth="90"/>
+                    <TableColumn fx:id="colRating" text="Rating" prefWidth="105"/>
+                </columns>
+                <placeholder>
+                    <Label text="No matching test records found."/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>

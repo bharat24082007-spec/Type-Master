@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Auth Screens, Badges, Alerts & Reusable Components
+   ========================================================================== */
+
+.auth-root {
+    -fx-background-color: -tm-bg-app;
+}
+
+.auth-hero-pane {
+    -fx-background-color: -tm-bg-sidebar;
+    -fx-border-color: transparent -tm-border transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 48 44 48 44;
+}
+
+.auth-card {
+    -fx-background-color: -tm-bg-surface;
+    -fx-background-radius: 18;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-padding: 34 36 34 36;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.22), 20, 0.1, 0, 6);
+}
+
+.auth-feature-item {
+    -fx-background-color: -tm-bg-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 12;
+    -fx-padding: 14 16 14 16;
+}
+
+.field-label {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -tm-text-secondary;
+}
+
+.error-banner {
+    -fx-background-color: -tm-danger-soft;
+    -fx-text-fill: -tm-danger;
+    -fx-border-color: -tm-danger;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+.success-banner {
+    -fx-background-color: -tm-success-soft;
+    -fx-text-fill: -tm-success;
+    -fx-border-color: -tm-success;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+.rating-pill {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 14 5 14;
+    -fx-background-radius: 999;
+}
+
+.rating-elite {
+    -fx-background-color: -tm-accent-soft;
+    -fx-text-fill: -tm-accent-hover;
+}
+
+.rating-excellent,
+.rating-proficient {
+    -fx-background-color: -tm-success-soft;
+    -fx-text-fill: -tm-success;
+}
+
+.rating-developing {
+    -fx-background-color: -tm-warning-soft;
+    -fx-text-fill: -tm-warning;
+}
+
+.rating-beginner,
+.rating-incomplete {
+    -fx-background-color: -tm-danger-soft;
+    -fx-text-fill: -tm-danger;
+}
+
+.avatar-circle {
+    -fx-background-color: -tm-accent;
+    -fx-background-radius: 999;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+    -fx-max-width: 38;
+    -fx-max-height: 38;
+    -fx-alignment: CENTER;
+}
+
+.avatar-initials {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -tm-accent-hover;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-padding: 2 6 2 6;
+}
+
+.link-button:hover {
+    -fx-underline: true;
+}

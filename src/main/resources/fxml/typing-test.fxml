@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="16" styleClass="page-container" VBox.vgrow="ALWAYS">
+
+    <!-- Top Configuration & Mode Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card">
+        <HBox spacing="6">
+            <Button fx:id="timedModeBtn" text="Timed Test" onAction="#handleSelectTimedMode" styleClass="mode-pill"/>
+            <Button fx:id="practiceModeBtn" text="Practice Mode" onAction="#handleSelectPracticeMode" styleClass="mode-pill"/>
+        </HBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <VBox spacing="3">
+            <Label text="Category" styleClass="muted-label"/>
+            <ComboBox fx:id="categoryCombo" prefWidth="170"/>
+        </VBox>
+
+        <VBox spacing="3">
+            <Label text="Passage" styleClass="muted-label"/>
+            <ComboBox fx:id="passageCombo" prefWidth="230"/>
+        </VBox>
+
+        <VBox fx:id="durationBox" spacing="3">
+            <Label text="Duration" styleClass="muted-label"/>
+            <ComboBox fx:id="durationCombo" prefWidth="120"/>
+        </VBox>
+
+        <Button fx:id="shufflePassageBtn" text="Randomize" onAction="#handleRandomPassage" styleClass="btn-secondary"/>
+    </HBox>
+
+    <Label fx:id="statusBanner" managed="false" visible="false" wrapText="true" styleClass="error-banner"/>
+
+    <!-- Live Performance Telemetry Strip -->
+    <HBox spacing="12">
+        <VBox HBox.hgrow="ALWAYS" prefWidth="140" styleClass="metric-chip">
+            <Label fx:id="timerTitleLabel" text="TIME LEFT" styleClass="metric-chip-label"/>
+            <Label fx:id="timerLabel" text="01:00" styleClass="timer-value"/>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" prefWidth="125" styleClass="metric-chip">
+            <Label text="LIVE WPM" styleClass="metric-chip-label"/>
+            <Label fx:id="liveWpmLabel" text="0.0" styleClass="metric-chip-value" style="-fx-text-fill: -tm-accent-hover;"/>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" prefWidth="125" styleClass="metric-chip">
+            <Label text="ACCURACY" styleClass="metric-chip-label"/>
+            <Label fx:id="liveAccuracyLabel" text="0.0%" styleClass="metric-chip-value" style="-fx-text-fill: -tm-success;"/>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" prefWidth="125" styleClass="metric-chip">
+            <Label text="TYPED" styleClass="metric-chip-label"/>
+            <Label fx:id="typedCharsLabel" text="0" styleClass="metric-chip-value"/>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" prefWidth="125" styleClass="metric-chip">
+            <Label text="CORRECT" styleClass="metric-chip-label"/>
+            <Label fx:id="correctCharsLabel" text="0" styleClass="metric-chip-value" style="-fx-text-fill: -tm-success;"/>
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" prefWidth="125" styleClass="metric-chip">
+            <Label text="INCORRECT" styleClass="metric-chip-label"/>
+            <Label fx:id="incorrectCharsLabel" text="0" styleClass="metric-chip-value" style="-fx-text-fill: -tm-danger;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Progress Bar Row -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="passageMetaLabel" text="Passage: --" styleClass="muted-label"/>
+        <ProgressBar fx:id="progressBar" progress="0.0" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Label fx:id="progressPctLabel" text="0%" style="-fx-font-weight: bold; -fx-font-size: 12.5px;"/>
+    </HBox>
+
+    <!-- Paused Notice -->
+    <HBox fx:id="pausedBanner" visible="false" managed="false" alignment="CENTER_LEFT" spacing="12" styleClass="paused-banner">
+        <Label fx:id="pausedMessageLabel" text="Test Paused — Typing input is locked until you resume." style="-fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Resume Now" onAction="#handlePauseResume" styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- Passage Target Display -->
+    <VBox fx:id="passageCard" spacing="8" VBox.vgrow="ALWAYS" minHeight="185" styleClass="passage-card">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="TARGET PASSAGE" styleClass="metric-chip-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="stateHintLabel" text="Click Start or begin typing below to start the timer" styleClass="muted-label"/>
+        </HBox>
+        <ScrollPane fx:id="passageScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="passage-scroll">
+            <TextFlow fx:id="passageTextFlow" styleClass="passage-text-flow">
+                <padding>
+                    <Insets top="4" right="6" bottom="8" left="2"/>
+                </padding>
+            </TextFlow>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Typing Input Area -->
+    <VBox spacing="6">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="YOUR TYPING INPUT" styleClass="metric-chip-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="integrityHintLabel" text="Copy/paste disabled in Timed Test mode" styleClass="muted-label"/>
+        </HBox>
+        <TextArea fx:id="typingInputArea"
+                  prefRowCount="4"
+                  wrapText="true"
+                  promptText="Start typing the passage shown above..."
+                  styleClass="typing-input"/>
+    </VBox>
+
+    <!-- Controls Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Button fx:id="startButton" text="Start Test" onAction="#handleStart" styleClass="btn-primary"/>
+        <Button fx:id="pauseResumeButton" text="Pause" onAction="#handlePauseResume" disable="true" styleClass="btn-secondary"/>
+        <Button fx:id="restartButton" text="Restart" onAction="#handleRestart" styleClass="btn-secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="finishEarlyButton" text="Finish Session" onAction="#handleFinishPractice"
+                visible="false" managed="false" styleClass="btn-primary"/>
+    </HBox>
+</VBox>

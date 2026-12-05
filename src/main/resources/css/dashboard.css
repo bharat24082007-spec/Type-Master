@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Dashboard & Analytics Specific Styles
+   ========================================================================== */
+
+.hero-banner {
+    -fx-background-color: -tm-bg-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 24 28 24 28;
+}
+
+.stat-card {
+    -fx-background-color: -tm-bg-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 18 20 18 20;
+    -fx-spacing: 6;
+}
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -tm-text-secondary;
+}
+
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -tm-text-primary;
+}
+
+.stat-value-accent {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -tm-accent-hover;
+}
+
+.stat-value-success {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -tm-success;
+}
+
+.stat-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -tm-text-muted;
+}
+
+.recommendation-card {
+    -fx-background-color: -tm-bg-elevated;
+    -fx-background-radius: 12;
+    -fx-border-color: -tm-border;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 14 16 14 16;
+    -fx-spacing: 6;
+}
+
+.rec-badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 999;
+}
+
+.rec-info {
+    -fx-background-color: -tm-info-soft;
+    -fx-text-fill: -tm-info;
+}
+
+.rec-focus {
+    -fx-background-color: -tm-accent-soft;
+    -fx-text-fill: -tm-accent-hover;
+}
+
+.rec-success {
+    -fx-background-color: -tm-success-soft;
+    -fx-text-fill: -tm-success;
+}
+
+.rec-warning {
+    -fx-background-color: -tm-warning-soft;
+    -fx-text-fill: -tm-warning;
+}
